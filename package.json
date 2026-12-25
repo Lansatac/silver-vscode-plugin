@@ -1,0 +1,31 @@
+{
+  "name": "silver-language",
+  "displayName": "Silver Language",
+  "description": "Syntax highlighting for the Silver programming language (.ag files)",
+  "version": "0.4.0",
+  "publisher": "lansatac",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "silver",
+        "aliases": ["Silver", "silver"],
+        "extensions": [".ag"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "silver",
+        "scopeName": "source.silver",
+        "path": "./syntaxes/silver.tmLanguage.json"
+      }
+    ]
+  }
+}
