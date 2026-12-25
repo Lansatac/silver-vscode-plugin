@@ -12,6 +12,9 @@
   "engines": {
     "vscode": "^1.75.0"
   },
+  "scripts": {
+    "vscode:prepublish": "node -e \"if (!require('fs').existsSync('silver/syntax/silver.tmLanguage.json')) { console.error('The grammar is missing. Run: git submodule update --init'); process.exit(1) }\""
+  },
   "categories": [
     "Programming Languages"
   ],
@@ -28,7 +31,7 @@
       {
         "language": "silver",
         "scopeName": "source.silver",
-        "path": "./syntaxes/silver.tmLanguage.json"
+        "path": "./silver/syntax/silver.tmLanguage.json"
       }
     ]
   }
