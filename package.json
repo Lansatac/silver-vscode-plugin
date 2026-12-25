@@ -5,6 +5,10 @@
   "version": "0.4.0",
   "publisher": "lansatac",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lansatac/silver-vscode-plugin.git"
+  },
   "engines": {
     "vscode": "^1.75.0"
   },
