@@ -18,8 +18,27 @@ Highlights:
 Also provides comment toggling, bracket matching, auto-closing pairs and brace indentation.
 
 ## Try it
+The grammar comes from the [Silver repo](https://github.com/Lansatac/silver), which is a submodule in `silver/`, so clone with it:
+
+```
+git clone --recurse-submodules https://github.com/Lansatac/silver-vscode-plugin
+```
+
+In a clone made without it, run `git submodule update --init`. Until then nothing is highlighted, and packaging stops with an error. Then:
+
 - Open this folder in VS Code and press F5 to launch an Extension Development Host, or
 - Copy/symlink this folder into `~/.vscode/extensions/silver-language`, or
 - Package it with `npx @vscode/vsce package` and install the `.vsix`.
 
-The grammar is in `syntaxes/silver.tmLanguage.json`, based on the hand-written lexer and parser in the Silver repo (`syntax/source/silver/syntax/lexer.d` and `parser.d`) and the EBNF reference in its syntax notes.
+## The grammar
+The grammar is the Silver repo's `syntax/silver.tmLanguage.json`, which Silver's site uses too. It's based on the hand-written lexer and parser beside it (`syntax/source/silver/syntax/lexer.d` and `parser.d`) and the EBNF reference in its syntax notes. Change it there.
+
+The submodule stays at one commit until it's moved. To move it to a Silver release, with the release's tag for `TAG`:
+
+```
+git -C silver fetch --depth 1 origin tag TAG
+git -C silver checkout TAG
+git add silver
+```
+
+Only the grammar goes into the `.vsix`, not the rest of the submodule.

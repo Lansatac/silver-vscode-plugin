@@ -2,3 +2,6 @@
 samples/**
 **/*.vsix
 .github/**
+.gitmodules
+silver/**
+!silver/syntax/silver.tmLanguage.json
